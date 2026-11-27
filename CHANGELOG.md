@@ -8,6 +8,8 @@ Releases before 0.4.2 are recorded only in the git tags (`v0.1.0`–`v0.4.1`).
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-11-27
+
 ### Changed
 - **rmcp 3.12 (from 3.9), built with `default-features = false`.** chrono,
   which is unmaintained (RUSTSEC-2026-0543), is no longer in the dependency
