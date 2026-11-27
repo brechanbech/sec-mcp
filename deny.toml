@@ -2,9 +2,6 @@
 # `cargo-deny check advisories`; the other checks use cargo-deny's defaults.
 
 [advisories]
-ignore = [
-  # chrono is unmaintained, with no patched version. sec-mcp doesn't use it
-  # directly: it comes in through rmcp and schemars (still true as of rmcp
-  # 3.10.0 / schemars 1.2.3). Remove this entry once both drop chrono.
-  { id = "RUSTSEC-2026-0543", reason = "transitive via rmcp and schemars; no patched version" },
-]
+# No ignores. RUSTSEC-2026-0543 (chrono unmaintained) was ignored here until
+# rmcp 3.12 made chrono optional; built with default-features = false, rmcp no
+# longer pulls it in, and neither does schemars.

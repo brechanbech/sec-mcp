@@ -8,6 +8,20 @@ Releases before 0.4.2 are recorded only in the git tags (`v0.1.0`–`v0.4.1`).
 
 ## [Unreleased]
 
+### Changed
+- **rmcp 3.12 (from 3.9), built with `default-features = false`.** chrono,
+  which is unmaintained (RUSTSEC-2026-0543), is no longer in the dependency
+  tree, so `deny.toml` no longer ignores that advisory. No tool changes.
+  Clients on a protocol version before `2026-07-28` no longer receive `ttlMs`
+  and `cacheScope` on `tools/list`; those fields were never part of their
+  version. `2026-07-28` clients still receive both.
+- **No `homepage` in the crate metadata.** It repeated the `repository` URL,
+  which cargo now warns about (`redundant_homepage`).
+
+### Security
+- **url 2.5.9 (from 2.5.8)**, for RUSTSEC-2026-0592: a stack overflow in
+  `Url::origin()` on nested `blob:` URLs.
+
 ## [0.10.0] - 2026-10-26
 
 ### Added
