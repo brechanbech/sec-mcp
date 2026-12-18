@@ -36,6 +36,36 @@ day. It caught two things that were ours, not EDGAR drift: the ignored Form 3
 `noSecuritiesOwned` flag, and full-text search's form filter admitting
 amendments (see item 1).
 
+**Re-verified 18 December 2026**: still unchanged, with 26.4 now live. The APIs
+page documents the same four endpoints, still says they "do not require any
+authentication or API keys", and still carries its June 2024 / April 2025
+dates. [Release 26.4](https://www.sec.gov/submit-filings/edgar-news-announcements/edgar-release-264)
+shipped on schedule on 7 December 2026 and is filer-side throughout: SBS Dispute
+Notices move from EDGARLink Online to the EDGAR Filing Website, plus a Form MA
+pop-up, Form ID validation changes and an Arelle plugin reference update. Its
+one reader-facing item is that SEC.gov now always *displays* Forms 3, 4 and 5
+monetary values to two decimal places. That is the XSL-rendered view;
+`sec_insider_transactions` strips the `xslF345…` segment and reads the raw XML,
+so it is unaffected. Nothing in 26.4 mentions `data.sec.gov`, full-text search,
+the Archives, ownership schemas, rate limits, `User-Agent` or usage policy.
+
+Fair-access wording is unchanged: 10 requests per second and a declared
+`User-Agent`, on [Developer Resources](https://www.sec.gov/about/developer-resources),
+the [Webmaster FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions)
+and [Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data). The
+last two were re-stamped "Last Reviewed or Updated: Nov. 20, 2026" without any
+visible change to those terms. The only other announcement since October is the
+20 November notice that the paid Public Dissemination Service moves to a new
+contractor on 1 January 2027, which concerns PDS subscribers only. No 26.4.1 or
+27.x release is announced. The live smoke test was run end to end the same day
+and passed.
+
+One oddity to keep an eye on: Developer Resources now links its `data.sec.gov`
+documentation to a copy of the APIs page at the slug
+`/page/edgar-application-programming-interfaces-old`. The content is identical
+to the current page and neither says it is superseded, but a page being parked
+at an `-old` slug is what the run-up to a replacement would look like.
+
 ## Watching: the EDGAR Beta API ecosystem preview
 
 Not a capability to build — a change that could arrive under us, which is why it
@@ -62,6 +92,19 @@ weeks before live EDGAR. 26.4 is scheduled for 7 December 2026, and its preview
 gives no Beta date, so **revisit in late November 2026**. Its published scope is
 filer-side only, but the Beta preview is where a usage-policy change would
 first appear (checked 23 October 2026).
+
+**Outcome for 26.4 (checked 18 December 2026).** The
+[6 November preview](https://www.sec.gov/newsroom/whats-new/preview-planned-december-2026-edgar-release-264)
+did give a Beta date, 23 November 2026, and that window was not looked at while
+it was open. The release that came out of it on 7 December carries no API or
+usage-policy change, and the
+[EDGAR Beta announcement](https://www.sec.gov/newsroom/whats-new/edgar-beta-will-remain-open)
+itself is unedited since 11 December 2025, so the scope question above is still
+open. No next release is announced yet. **Revisit in late January 2027**, or
+sooner if a 27.x preview appears on the
+[EDGAR announcements listing](https://www.sec.gov/submit-filings/edgar-news-announcements);
+when one does, note its Beta date and check during that window rather than
+after it.
 
 ## 1. Full-text search — **done**
 
